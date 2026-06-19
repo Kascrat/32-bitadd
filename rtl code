@@ -1,0 +1,13 @@
+module top_module(
+    input [31:0] a,
+    input [31:0] b,
+    output [31:0] sum
+);
+    wire [15:0]add1out,add2out;
+    wire add1cout,cout;
+    add16 one(a[15:0],b[15:0],1'b0,add1out,add1cout);
+    add16 two(a[31:16],b[31:16],add1cout,add2out,cout);
+    assign sum={add2out,add1out};
+              
+
+endmodule
